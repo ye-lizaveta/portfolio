@@ -1,0 +1,99 @@
+/* Media pages: reuse the Works header, grid, cards and footer */
+@import url('works.css');
+
+/* ── Clean hub layout (no sidebar) ── */
+.media-hub {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.media-hub .projects-grid {
+  padding: 2rem;
+}
+
+/* Video thumbnails behave like the image covers on works.html */
+.project-card video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: #000;
+  transition: transform 0.4s ease;
+  pointer-events: none;
+}
+
+.project-card:hover video {
+  transform: scale(1.03);
+}
+
+/* ── Page heading ── */
+.page-intro {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 2rem 0;
+  text-align: center;
+}
+
+.page-intro h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #404040;
+  margin-bottom: 1rem;
+}
+
+.page-intro p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: #444;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #999;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover { color: #111; }
+
+/* ── Vertical video gallery (latin / wideshots) ── */
+.video-gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.video-gallery video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  display: block;
+  background: #000;
+  border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+  .video-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .media-hub .projects-grid { padding: 1rem; }
+  .page-intro { padding: 2rem 1rem 0; }
+  .video-gallery { padding: 1.5rem 1rem 0; gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  .video-gallery { grid-template-columns: 1fr; }
+}
